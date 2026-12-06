@@ -2,6 +2,8 @@
     <string name="app_name">Pasek</string>
     <string name="title_about">O aplikacji</string>
     <string name="title_form">Formularz</string>
+    <string name="title_order">Zamówienie: %1$s</string>
+    <string name="summary_text">Podsumowanie zamówienia: %1$s</string>
     <string name="action_share">Udostępnij</string>
     <string name="action_clear">Wyczyść</string>
     <string name="action_about">O aplikacji</string>

@@ -1,4 +1,5 @@
 <resources>
-    <style name="Base.Theme.Zamowienie" parent="Theme.Material3.DayNight.NoActionBar" />
-    <style name="Theme.Zamowienie" parent="Base.Theme.Zamowienie" />
+    <style name="Base.Theme.Pasek" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Pasek" parent="Base.Theme.Pasek" />
 </resources>

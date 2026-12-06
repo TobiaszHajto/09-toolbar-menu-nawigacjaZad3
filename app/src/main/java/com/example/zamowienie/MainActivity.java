@@ -5,16 +5,20 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.Button;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etOrder;
+    private EditText etName;
+    private View sectionForm;
+    private View sectionSettings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,14 +29,35 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         setTitle(R.string.title_form);
 
-        etOrder = findViewById(R.id.etOrder);
-        Button btnNext = findViewById(R.id.btnNext);
+        etName = findViewById(R.id.etName);
+        sectionForm = findViewById(R.id.sectionForm);
+        sectionSettings = findViewById(R.id.sectionSettings);
 
-        btnNext.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SummaryActivity.class);
-            intent.putExtra("order", etOrder.getText().toString());
-            startActivity(intent);
+        setUpBottomNavigation();
+    }
+
+    private void setUpBottomNavigation() {
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_form) {
+                showSection(true);
+                return true;
+            } else if (id == R.id.nav_settings) {
+                showSection(false);
+                return true;
+            }
+
+            return false;
         });
+    }
+
+    // Pokazuje formularz albo ustawienia.
+    private void showSection(boolean form) {
+        sectionForm.setVisibility(form ? View.VISIBLE : View.GONE);
+        sectionSettings.setVisibility(form ? View.GONE : View.VISIBLE);
     }
 
     @Override
@@ -45,12 +70,11 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
 
-        if (id == R.id.action_clear) {
-            etOrder.setText("");
-            Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show();
+        if (id == R.id.action_share) {
+            share();
             return true;
-        } else if (id == R.id.action_share) {
-            shareOrder();
+        } else if (id == R.id.action_clear) {
+            clearForm();
             return true;
         } else if (id == R.id.action_about) {
             startActivity(new Intent(this, AboutActivity.class));
@@ -60,8 +84,13 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    private void shareOrder() {
-        String text = etOrder.getText().toString().trim();
+    private void clearForm() {
+        etName.setText("");
+        Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show();
+    }
+
+    private void share() {
+        String text = etName.getText().toString().trim();
 
         if (text.isEmpty()) {
             Toast.makeText(this, R.string.nothing_to_share, Toast.LENGTH_SHORT).show();

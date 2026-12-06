@@ -4,16 +4,12 @@
         android:allowBackup="true"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Zamowienie">
+        android:theme="@style/Theme.Pasek">
 
         <activity
             android:name=".AboutActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
-
-        <activity
-            android:name=".SummaryActivity"
-            android:exported="false"
+            android:label="@string/title_about"
             android:parentActivityName=".MainActivity" />
 
         <activity

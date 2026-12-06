@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Zamówienie</string>
+    <string name="title_form">Formularz zamówienia</string>
+    <string name="title_summary">Podsumowanie</string>
+    <string name="title_order">Zamówienie: %1$s</string>
+    <string name="title_about">O aplikacji</string>
+    <string name="about_pending">Ekran O aplikacji dodamy w kolejnym etapie</string>
+    <string name="error_no_app">Brak aplikacji do udostępniania</string>
+    <string name="label_order">Co chcesz zamówić?</string>
+    <string name="hint_order">Np. pizza</string>
+    <string name="button_summary">Przejdź do podsumowania</string>
+    <string name="summary_text">Twoje zamówienie: %1$s</string>
+    <string name="action_share">Udostępnij</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="action_about">O aplikacji</string>
+    <string name="share_via">Udostępnij przez</string>
+    <string name="nothing_to_share">Najpierw wpisz zamówienie</string>
+    <string name="cleared">Wyczyszczono formularz</string>
+    <string name="about_text">Przykładowa aplikacja do składania zamówień. Technik programista, klasa 5.</string>
+</resources>

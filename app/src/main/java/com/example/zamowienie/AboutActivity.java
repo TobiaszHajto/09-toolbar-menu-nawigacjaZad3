@@ -1,4 +1,4 @@
-package com.example.pasek;
+package com.example.zamowienie;
 
 import android.os.Bundle;
 import android.view.MenuItem;

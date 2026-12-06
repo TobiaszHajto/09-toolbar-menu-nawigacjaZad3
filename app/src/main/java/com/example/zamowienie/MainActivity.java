@@ -1,4 +1,4 @@
-package com.example.pasek;
+package com.example.zamowienie;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -11,6 +11,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.appcompat.widget.Toolbar;
@@ -132,9 +133,31 @@ public class MainActivity extends AppCompatActivity {
         } else if (id == R.id.action_about) {
             startActivity(new Intent(this, AboutActivity.class));
             return true;
+        } else if (id == R.id.action_reset) {
+            showResetDialog();
+            return true;
         }
 
         return super.onOptionsItemSelected(item);
+    }
+
+    // Pyta użytkownika, czy na pewno przywrócić ustawienia.
+    private void showResetDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.reset_title)
+                .setMessage(R.string.reset_message)
+                .setPositiveButton(R.string.reset_yes, (dialog, which) -> resetSettings())
+                .setNegativeButton(R.string.reset_cancel, (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
+    // Ustawia wszystkie przełączniki na false.
+    private void resetSettings() {
+        swNotifications.setChecked(false);
+        swDark.setChecked(false);
+        swSound.setChecked(false);
+        swAutoSave.setChecked(false);
+        updateSettingsSummary();
     }
 
     private void clearForm() {

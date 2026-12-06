@@ -1,4 +1,4 @@
-package com.example.zamowienie;
+package com.example.pasek;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -6,10 +6,13 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -19,6 +22,12 @@ public class MainActivity extends AppCompatActivity {
     private EditText etName;
     private View sectionForm;
     private View sectionSettings;
+
+    private SwitchCompat swNotifications;
+    private SwitchCompat swDark;
+    private SwitchCompat swSound;
+    private SwitchCompat swAutoSave;
+    private TextView tvSettingsSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +42,14 @@ public class MainActivity extends AppCompatActivity {
         sectionForm = findViewById(R.id.sectionForm);
         sectionSettings = findViewById(R.id.sectionSettings);
 
+        swNotifications = findViewById(R.id.swNotifications);
+        swDark = findViewById(R.id.swDark);
+        swSound = findViewById(R.id.swSound);
+        swAutoSave = findViewById(R.id.swAutoSave);
+        tvSettingsSummary = findViewById(R.id.tvSettingsSummary);
+
         setUpBottomNavigation();
+        setUpSettingsListeners();
     }
 
     private void setUpBottomNavigation() {
@@ -54,10 +70,47 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Pokazuje formularz albo ustawienia.
     private void showSection(boolean form) {
         sectionForm.setVisibility(form ? View.VISIBLE : View.GONE);
         sectionSettings.setVisibility(form ? View.GONE : View.VISIBLE);
+    }
+
+    private void setUpSettingsListeners() {
+        CompoundButton.OnCheckedChangeListener listener =
+                (buttonView, isChecked) -> updateSettingsSummary();
+
+        swNotifications.setOnCheckedChangeListener(listener);
+        swDark.setOnCheckedChangeListener(listener);
+        swSound.setOnCheckedChangeListener(listener);
+        swAutoSave.setOnCheckedChangeListener(listener);
+
+        updateSettingsSummary();
+    }
+
+    // Tworzy tekst z nazwami wszystkich włączonych opcji.
+    private void updateSettingsSummary() {
+        String aktywne = "";
+
+        if (swNotifications.isChecked()) {
+            aktywne += getString(R.string.setting_notifications) + ", ";
+        }
+        if (swDark.isChecked()) {
+            aktywne += getString(R.string.setting_dark) + ", ";
+        }
+        if (swSound.isChecked()) {
+            aktywne += getString(R.string.setting_sound) + ", ";
+        }
+        if (swAutoSave.isChecked()) {
+            aktywne += getString(R.string.setting_auto_save) + ", ";
+        }
+
+        if (aktywne.isEmpty()) {
+            tvSettingsSummary.setText(R.string.settings_summary_none);
+        } else {
+            // Usuwa ostatni przecinek i spację.
+            aktywne = aktywne.substring(0, aktywne.length() - 2);
+            tvSettingsSummary.setText(getString(R.string.settings_summary, aktywne));
+        }
     }
 
     @Override
